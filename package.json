@@ -4,7 +4,7 @@
   "description": "",
   "scripts": {
     "dev": "parcel index.html",
-    "build": "parcel build index.html --dist-dir dist && cp robots.txt sitemap.xml dist/",
+    "build": "parcel build index.html --dist-dir dist && mkdir -p dist/assets && cp robots.txt sitemap.xml assets/og-image.png dist/ && cp assets/og-image.png dist/assets/og-image.png",
     "test": "echo \"Static portfolio: no automated tests configured\""
   },
   "author": "",
