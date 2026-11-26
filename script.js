@@ -3,6 +3,7 @@ const body = document.body;
 const themeToggle = document.querySelector(".theme-toggle");
 const menuButton = document.querySelector(".menu-button");
 const mobileNav = document.querySelector(".mobile-nav");
+const backToTop = document.querySelector(".back-to-top");
 
 const savedTheme = localStorage.getItem("theme");
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -56,3 +57,12 @@ const sectionObserver = new IntersectionObserver((entries) => {
 
 sections.forEach((section) => sectionObserver.observe(section));
 document.getElementById("year").textContent = new Date().getFullYear();
+
+backToTop.addEventListener("click", (event) => {
+  event.preventDefault();
+  window.scrollTo({
+    top: 0,
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+  });
+  history.replaceState(null, "", `${location.pathname}${location.search}`);
+});
